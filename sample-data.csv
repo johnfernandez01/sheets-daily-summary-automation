@@ -1,0 +1,23 @@
+Date,Channel,Orders,Revenue,Refunds,Net,Notes,Status
+2026-11-17,Web,36,2744.00,0.00,2744.00,,Closed
+2026-11-17,Retail,21,1688.25,42.00,1646.25,Exchange on order 4770,Closed
+2026-11-17,Partner,7,710.00,0.00,710.00,,Closed
+2026-11-17,Phone,5,415.00,0.00,415.00,,Closed
+2026-11-18,Web,41,3096.50,25.00,3071.50,Partial refund on order 4788,Closed
+2026-11-18,Retail,16,1290.00,0.00,1290.00,,Closed
+2026-11-18,Partner,8,840.00,0.00,840.00,,Closed
+2026-11-18,Phone,4,360.00,0.00,360.00,,Closed
+2026-11-19,Web,38,2870.00,0.00,2870.00,,Closed
+2026-11-19,Retail,19,1512.75,0.00,1512.75,,Closed
+2026-11-19,Partner,11,1210.00,0.00,1210.00,,Closed
+2026-11-19,Phone,7,630.00,55.00,575.00,Cancelled add-on,Closed
+2026-11-20,Web,44,3348.00,0.00,3348.00,,Closed
+2026-11-20,Retail,22,1760.00,0.00,1760.00,,Closed
+2026-11-20,Partner,6,660.00,0.00,660.00,,Closed
+2026-11-20,Phone,3,270.00,0.00,270.00,,Closed
+2026-11-21,Web,29,2188.00,0.00,2188.00,Saturday hours,Closed
+2026-11-21,Retail,25,2015.40,120.00,1895.40,Damaged shipment,Closed
+2026-11-23,Web,42,3180.00,0.00,3180.00,,Closed
+2026-11-23,Retail,18,1425.50,89.00,1336.50,Return on order 4821,Closed
+2026-11-23,Partner,9,970.00,0.00,970.00,Invoice pending from Eastside,Open
+2026-11-23,Phone,6,540.00,0.00,540.00,,Closed
