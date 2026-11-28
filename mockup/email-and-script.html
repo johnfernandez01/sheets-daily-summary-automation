@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Daily summary email and Apps Script — mock-up</title>
+  <style>
+    * { box-sizing: border-box; }
+    html, body { margin: 0; background: #dfe6ee; color: #102033;
+      font: 14px/1.5 "Liberation Sans", "Nimbus Sans", "Helvetica Neue", Arial, sans-serif; }
+    .frame { width: 1600px; height: 1200px; margin: 0 auto; background: #e8edf3; padding: 28px 28px 24px;
+      display: grid; grid-template-columns: 1fr 1fr; gap: 22px; }
+    .panel { background: #fff; border-radius: 16px; border: 1px solid #d3dae2; overflow: hidden;
+      display: flex; flex-direction: column; min-height: 0; box-shadow: 0 8px 24px rgba(16,32,51,0.06); }
+    .panel-h { padding: 16px 20px 14px; border-bottom: 1px solid #e3e8ee; display: flex; align-items: baseline; gap: 12px; }
+    .panel-h h2 { margin: 0; font-size: 16px; }
+    .panel-h span { margin-left: auto; font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: #5b6b7c; }
+    .email { padding: 20px 24px 24px; overflow: hidden; }
+    .meta { color: #5b6b7c; font-size: 13px; margin: 0 0 4px; }
+    .meta b { color: #102033; font-weight: 650; }
+    h1 { font-size: 22px; margin: 14px 0 6px; }
+    .lede { margin: 0 0 18px; }
+    table { width: 100%; border-collapse: collapse; }
+    th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid #e3e8ee; font-size: 13.5px; }
+    th { background: #0f2c4c; color: #fff; font-weight: 600; border-bottom: 0; }
+    th:first-child { border-radius: 8px 0 0 0; }
+    th:last-child { border-radius: 0 8px 0 0; }
+    td.num { text-align: right; font-variant-numeric: tabular-nums; }
+    th.num { text-align: right; }
+    h3 { font-size: 15px; margin: 22px 0 8px; }
+    .foot { color: #5b6b7c; font-size: 12px; margin: 22px 0 0; }
+    .totals { display: flex; gap: 10px; margin: 0 0 18px; }
+    .tot { flex: 1; background: #f4f7fa; border-radius: 10px; padding: 10px 12px; }
+    .tot b { display: block; font-size: 18px; font-variant-numeric: tabular-nums; }
+    .tot span { color: #5b6b7c; font-size: 11px; letter-spacing: 0.04em; text-transform: uppercase; }
+    .editor { background: #0d1b2a; color: #d6e0ea; font: 12.2px/1.55 "Liberation Mono", "DejaVu Sans Mono", monospace;
+      margin: 0; padding: 18px 20px 20px; overflow: hidden; white-space: pre; flex: 1; }
+    .kw { color: #7ec8c0; } .fn { color: #f0c36a; } .cm { color: #8b9aab; } .st { color: #d7b4e8; }
+  </style>
+</head>
+<body>
+  <div class="frame">
+    <section class="panel">
+      <div class="panel-h">
+        <h2>Email preview</h2>
+        <span>Sample / demo</span>
+      </div>
+      <div class="email">
+        <p class="meta">From: <b>Daily summary script</b></p>
+        <p class="meta">To: <b>the account that runs the script</b></p>
+        <p class="meta">Subject: <b>Daily operations summary — 2026-11-23</b></p>
+        <h1>Daily operations summary</h1>
+        <p class="lede">2026-11-23 · 4 rows · 75 orders · Net $6,026.50</p>
+        <div class="totals">
+          <div class="tot"><b>75</b><span>Orders</span></div>
+          <div class="tot"><b>$6,115.50</b><span>Revenue</span></div>
+          <div class="tot"><b>$89.00</b><span>Refunds</span></div>
+          <div class="tot"><b>$6,026.50</b><span>Net</span></div>
+        </div>
+        <table>
+          <thead>
+            <tr>
+              <th>Channel</th><th class="num">Orders</th><th class="num">Revenue</th>
+              <th class="num">Refunds</th><th class="num">Net</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>Web</td><td class="num">42</td><td class="num">$3,180.00</td><td class="num">$0.00</td><td class="num">$3,180.00</td></tr>
+            <tr><td>Retail</td><td class="num">18</td><td class="num">$1,425.50</td><td class="num">$89.00</td><td class="num">$1,336.50</td></tr>
+            <tr><td>Partner</td><td class="num">9</td><td class="num">$970.00</td><td class="num">$0.00</td><td class="num">$970.00</td></tr>
+            <tr><td>Phone</td><td class="num">6</td><td class="num">$540.00</td><td class="num">$0.00</td><td class="num">$540.00</td></tr>
+          </tbody>
+        </table>
+        <h3>Exceptions</h3>
+        <table>
+          <thead>
+            <tr><th>Channel</th><th>Status</th><th class="num">Refunds</th><th>Notes</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Retail</td><td>Closed</td><td class="num">$89.00</td><td>Return on order 4821</td></tr>
+            <tr><td>Partner</td><td>Open</td><td class="num">$0.00</td><td>Invoice pending from Eastside</td></tr>
+          </tbody>
+        </table>
+        <p class="foot">Sent by a sample Apps Script. Figures come from the invented demo rows in sample-data.csv, not from a live client workbook.</p>
+      </div>
+    </section>
+    <section class="panel">
+      <div class="panel-h">
+        <h2>Code.gs</h2>
+        <span>Apps Script excerpt</span>
+      </div>
+      <pre class="editor" id="code"></pre>
+    </section>
+  </div>
+  <script>
+    const raw = `/**
+ * Daily summary automation — sample / demo Apps Script.
+ *
+ * Formats a "Daily Tracker" sheet and emails a short HTML summary of
+ * the current day's rows. Designed to be pasted into a bound Google
+ * Apps Script project and run from a custom menu or a time-driven
+ * trigger.
+ *
+ * This is a portfolio sample, not a client project. Swap CONFIG.EMAIL_TO
+ * and the column layout to match a real workbook before using it.
+ */
+
+const CONFIG = {
+  SHEET_NAME: 'Daily Tracker',
+  HEADER_BACKGROUND: '#0F2C4C',
+  HEADER_COLOR: '#FFFFFF',
+  ZEBRA_COLOR: '#F4F7FA',
+  CURRENCY_COLUMNS: ['D', 'E', 'F'], // Revenue, Refunds, Net
+  DATE_COLUMN: 'A',
+  STATUS_COLUMN: 'H',
+  EMAIL_SUBJECT_PREFIX: 'Daily operations summary',
+  // Leave blank to email the account that runs the script.
+  EMAIL_TO: '',
+};
+
+/**
+ * Adds a custom menu when the spreadsheet opens.
+ */
+function onOpen() {
+  SpreadsheetApp.getUi()
+    .createMenu('Daily summary')
+    .addItem('Format the sheet', 'formatSheet')
+    .addItem("Email today's summary", 'emailDailySummary')
+    .addSeparator()
+    .addItem('Install a daily 8:00 AM trigger', 'installDailyTrigger')
+    .addToUi();
+}
+
+/**
+ * Applies header styling, number formats, freeze, filter, and
+ * simple status colors. Safe to run more than once.
+ */
+function formatSheet() {
+  const sheet = getTrackerSheet_();
+  const lastRow = Math.max(sheet.getLastRow(), 1);
+  const lastCol = Math.max(sheet.getLastColumn(), 1);
+  const header = sheet.getRange(1, 1, 1, lastCol);
+  const data = sheet.getRange(1, 1, lastRow, lastCol);
+
+  header.setFontFamily('Arial');
+  header.setFontWeight('bold');
+  header.setFontColor(CONFIG.HEADER_COLOR);
+  header.setBackground(CONFIG.HEADER_BACKGROUND);
+  header.setHorizontalAlignment('left');
+  sheet.setRowHeight(1, 28);
+  sheet.setFrozenRows(1);
+
+  if (lastRow >= 2) {
+    sheet.getRange(2, 1, lastRow - 1, lastCol).setFontFamily('Arial');
+    for (let row = 2; row <= lastRow; row++) {
+      const fill = row % 2 === 0 ? CONFIG.ZEBRA_COLOR : '#FFFFFF';
+      sheet.getRange(row, 1, 1, lastCol).setBackground(fill);
+    }
+    sheet.getRange(CONFIG.DATE_COLUMN + '2:' + CONFIG.DATE_COLUMN + lastRow)
+      .setNumberFormat('yyyy-mm-dd');
+    CONFIG.CURRENCY_COLUMNS.forEach(function (col) {
+      sheet.getRange(col + '2:' + col + lastRow).setNumberFormat('$#,##0.00');
+    });
+  }
+
+  data.createFilter();
+  applyStatusColors_(sheet, lastRow);
+  sheet.autoResizeColumns(1, lastCol);
+}
+
+/**
+ * Builds and sends the daily summary email for today's rows.
+ */
+function emailDailySummary() {
+  const sheet = getTrackerSheet_();
+  const today = toIsoDate_(new Date());
+  const rows = readDataRows_(sheet).filter(function (row) {
+    return row.date === today;
+  });
+
+  const recipient = CONFIG.EMAIL_TO || Session.getActiveUser().getEmail();
+  if (!recipient) {
+    throw new Error('No email recipient is available. Set CONFIG.EMAIL_TO.');
+  }
+`;
+    const escaped = raw
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;");
+    document.getElementById("code").innerHTML = escaped
+      .replace(/(\/\*[\s\S]*?\*\/|\/\/.*)/g, '<span class="cm">$1</span>')
+      .replace(/\b(const|function|return|if|else|throw)\b/g, '<span class="kw">$1</span>')
+      .replace(/\b(onOpen|formatSheet|emailDailySummary|installDailyTrigger|getTrackerSheet_|summarize_|renderEmail_)\b/g, '<span class="fn">$1</span>');
+  </script>
+</body>
+</html>
